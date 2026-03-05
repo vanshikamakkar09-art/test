@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Compass - From Potential to Progress</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #7209b7;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4cc9f0;
+            --warning: #f72585;
+            --info: #4cc9f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            padding: 20px;
+        }
+
+        /* Login Page Styles */
+        .login-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .login-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            padding: 40px 30px;
+            text-align: center;
+            color: white;
+        }
+
+        .login-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .login-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .login-body {
+            padding: 40px 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(67, 97, 238, 0.3);
+        }
+
+        .btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        /* Test Page Styles */
+        .test-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .test-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            padding: 30px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .test-header h2 {
+            font-size: 1.8rem;
+        }
+
+        .progress-container {
+            width: 200px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: white;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .test-body {
+            padding: 30px;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .question-container {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: var(--light);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .question-container:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .question-number {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 15px;
+            font-weight: 600;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            margin: 15px 0;
+            color: var(--dark);
+        }
+
+        .likert-scale {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+
+        .likert-option {
+            flex: 1;
+            text-align: center;
+            margin: 0 5px;
+        }
+
+        .likert-option input[type="radio"] {
+            display: none;
+        }
+
+        .likert-option label {
+            display: block;
+            padding: 10px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .likert-option input[type="radio"]:checked + label {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .likert-option label:hover {
+            border-color: var(--primary);
+        }
+
+        /* Results Page Styles */
+        .results-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .results-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            padding: 30px;
+            color: white;
+            text-align: center;
+        }
+
+        .results-header h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .results-body {
+            padding: 30px;
+        }
+
+        .result-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: var(--light);
+            border-radius: 15px;
+        }
+
+        .result-section h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .mbti-result {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .mbti-description {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .career-interests {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .career-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .career-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .career-card h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .career-score {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+        }
+
+        .score-bar {
+            flex: 1;
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-left: 10px;
+        }
+
+        .score-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+        }
+
+        .career-examples {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .login-header h1 {
+                font-size: 2rem;
+            }
+
+            .test-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+
+            .likert-scale {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .likert-option {
+                margin: 5px 0;
+            }
+
+            .career-interests {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+            }
+
+            .container {
+                box-shadow: none;
+            }
+
+            .action-buttons {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Login Page -->
+        <div class="login-container" id="loginPage">
+            <div class="login-header">
+                <h1><i class="fas fa-compass"></i> Career Compass</h1>
+                <p>From Potential to Progress...</p>
+            </div>
+            <div class="login-body">
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="studentName"><i class="fas fa-user"></i> Student Name</label>
+                        <input type="text" id="studentName" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password"><i class="fas fa-lock"></i> Test Password</label>
+                        <input type="password" id="password" placeholder="Enter test password" required>
+                    </div>
+                    <button type="submit" class="btn">Start Test <i class="fas fa-arrow-right"></i></button>
+                </form>
+                <p style="margin-top: 20px; text-align: center; color: #666; font-size: 0.9rem;">
+                    This psychometric test is designed to help you discover your personality type and career interests.
+                </p>
+            </div>
+        </div>
+
+        <!-- Test Page -->
+        <div class="test-container" id="testPage">
+            <div class="test-header">
+                <h2><i class="fas fa-compass"></i> Career Compass Test</h2>
+                <div>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                    <p style="margin-top: 5px; font-size: 0.9rem;" id="progressText">0% Complete</p>
+                </div>
+            </div>
+            <div class="test-body">
+                <form id="testForm">
+                    <!-- Questions will be dynamically inserted here -->
+                </form>
+                <div style="text-align: center; margin-top: 30px;">
+                    <button type="button" class="btn" id="submitTest" disabled>Submit Test <i class="fas fa-check"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Page -->
+        <div class="results-container" id="resultsPage">
+            <div class="results-header">
+                <h2><i class="fas fa-clipboard-check"></i> Your Career Compass Report</h2>
+                <p id="studentNameDisplay"></p>
+            </div>
+            <div class="results-body">
+                <div class="result-section">
+                    <h3><i class="fas fa-user-circle"></i> Your Personality Type</h3>
+                    <div class="mbti-result" id="mbtiResult">--</div>
+                    <div class="mbti-description" id="mbtiDescription">
+                        <!-- MBTI description will be inserted here -->
+                    </div>
+                </div>
+                
+                <div class="result-section">
+                    <h3><i class="fas fa-chart-bar"></i> Career Interest Assessment</h3>
+                    <div class="career-interests" id="careerInterests">
+                        <!-- Career interests will be dynamically inserted here -->
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-secondary" id="printReport"><i class="fas fa-print"></i> Print Report</button>
+                    <button class="btn btn-secondary" id="retakeTest"><i class="fas fa-redo"></i> Retake Test</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Questions Data
+        const questions = [
+            // MBTI Questions (1-15)
+            { id: 1, text: "I enjoy participating in stage activities, debates, or presentations.", category: "E" },
+            { id: 2, text: "I prefer working in a group rather than alone.", category: "E" },
+            { id: 3, text: "I like finding new and creative ways to solve problems.", category: "N" },
+            { id: 4, text: "I complete assignments well before deadlines.", category: "J" },
+            { id: 5, text: "I like planning my schedule in advance.", category: "J" },
+            { id: 6, text: "I like keeping my room and school bag organized.", category: "J" },
+            { id: 7, text: "I easily adapt to sudden changes in plans.", category: "P" },
+            { id: 8, text: "I enjoy being the center of attention in class activities.", category: "E" },
+            { id: 9, text: "I prefer a small group of close friends over a large friend circle.", category: "I" },
+            { id: 10, text: "I feel happy when I help others solve their problems.", category: "F" },
+            { id: 11, text: "I prefer making decisions quickly rather than keeping options open.", category: "J" },
+            { id: 12, text: "I enjoy subjects that involve practical examples and real-life applications.", category: "S" },
+            { id: 13, text: "I enjoy working at the last minute (deadline pressure).", category: "P" },
+            { id: 14, text: "I prefer flexibility and keeping options open rather than fixed plans.", category: "P" },
+            { id: 15, text: "I prefer to make decisions based on logic rather than emotions.", category: "T" },
+            
+            // Career Interest Questions (16-30)
+            { id: 16, text: "During a school event, you are more interested in designing posters, decorations, or creative content.", category: "Creative" },
+            { id: 17, text: "A friend in class is upset about something personal. You naturally try to listen and help them feel better.", category: "Helping" },
+            { id: 18, text: "You are given a puzzle or complex problem. You enjoy analyzing it step by step until you find the solution.", category: "Analytical" },
+            { id: 19, text: "While using a new mobile app or gadget, you become curious and try to figure out how the technology behind it works.", category: "Technology" },
+            { id: 20, text: "During a debate on social issues, you enjoy discussing topics like society, politics, or human behavior.", category: "Social Sciences" },
+            { id: 21, text: "When organizing a school event, you like to plan budgets, calculate costs, and manage resources.", category: "Business" },
+            { id: 22, text: "During a competition, you feel excited about leading the team and coordinating everyone's work.", category: "Leadership" },
+            { id: 23, text: "I enjoy photography, video editing, or creating digital content.", category: "Creative" },
+            { id: 24, text: "I like activities that involve discipline, teamwork, and physical challenges.", category: "Sports" },
+            { id: 25, text: "I like planning activities where I must manage money, resources, or budgets.", category: "Business" },
+            { id: 26, text: "During group activities, I often take the role of organizing tasks and guiding the team.", category: "Leadership" },
+            { id: 27, text: "I would enjoy careers where I interact with many people every day.", category: "Leadership" },
+            { id: 28, text: "When I see a technical problem (phone, computer, gadget), I like figuring out how to fix it.", category: "Technology" },
+            { id: 29, text: "I sometimes imagine starting my own business or startup in the future.", category: "Entrepreneurship" },
+            { id: 30, text: "I would like a career where I can help people recover from illness or improve their health.", category: "Helping" }
+        ];
+
+        // MBTI Type Descriptions
+        const mbtiDescriptions = {
+            "ISTJ": "The Inspector: Practical, fact-minded, reliable, and dependable. You respect facts and details.",
+            "ISFJ": "The Protector: Warm, patient, responsible, and loyal. You're dedicated to helping others.",
+            "INFJ": "The Advocate: Creative, insightful, and principled. You have a strong sense of purpose.",
+            "INTJ": "The Architect: Imaginative, strategic, and decisive. You have a plan for everything.",
+            "ISTP": "The Virtuoso: Bold, practical, and experimental. You love to explore with your hands.",
+            "ISFP": "The Adventurer: Flexible, charming, and sensitive. You love to experience life.",
+            "INFP": "The Mediator: Poetic, kind, and altruistic. You're always eager to help a good cause.",
+            "INTP": "The Thinker: Innovative, logical, and analytical. You love intellectual pursuits.",
+            "ESTP": "The Entrepreneur: Smart, energetic, and perceptive. You love to be the center of attention.",
+            "ESFP": "The Entertainer: Spontaneous, energetic, and enthusiastic. You love to have fun.",
+            "ENFP": "The Campaigner: Enthusiastic, creative, and sociable. You love to connect with people.",
+            "ENTP": "The Debater: Smart, curious, and innovative. You love to challenge ideas.",
+            "ESTJ": "The Executive: Organized, decisive, and assertive. You love to create order.",
+            "ESFJ": "The Consul: Caring, loyal, and supportive. You love to help others.",
+            "ENFJ": "The Protagonist: Charismatic, inspiring, and empathetic. You love to lead.",
+            "ENTJ": "The Commander: Bold, strategic, and determined. You love to achieve goals."
+        };
+
+        // Career Categories Information
+        const careerCategories = {
+            "Creative": {
+                name: "Creative / Design / Media",
+                questions: [16, 23],
+                examples: ["Graphic Design", "Animation", "Film / Media", "Content Creation", "Fashion Design"]
+            },
+            "Helping": {
+                name: "Helping / Psychology / Social Work",
+                questions: [17, 30],
+                examples: ["Psychology", "Counseling", "Teaching", "Healthcare", "Social Work"]
+            },
+            "Analytical": {
+                name: "Analytical / Problem Solving",
+                questions: [18],
+                examples: ["Engineering", "Data Analysis", "Research", "Mathematics", "Technology"]
+            },
+            "Technology": {
+                name: "Technology / Engineering / IT",
+                questions: [19, 28],
+                examples: ["Computer Science", "AI / Technology", "Robotics", "Software Development", "IT"]
+            },
+            "Social Sciences": {
+                name: "Social Sciences / Law / Civil Services",
+                questions: [20],
+                examples: ["Law", "Political Science", "Public Administration", "Civil Services", "Sociology"]
+            },
+            "Business": {
+                name: "Business / Commerce / Finance",
+                questions: [21, 25],
+                examples: ["Finance", "Accounting", "Business Management", "Marketing", "Economics"]
+            },
+            "Leadership": {
+                name: "Leadership / Management",
+                questions: [22, 26, 27],
+                examples: ["Management", "Entrepreneurship", "HR", "Administration", "Project Management"]
+            },
+            "Sports": {
+                name: "Sports / Physical Careers",
+                questions: [24],
+                examples: ["Athlete", "Sports Coaching", "Fitness Trainer", "Sports Management", "Physical Education"]
+            },
+            "Entrepreneurship": {
+                name: "Entrepreneurship / Startup",
+                questions: [29],
+                examples: ["Entrepreneur", "Business Founder", "Startup Management", "Venture Capital", "Innovation"]
+            }
+        };
+
+        // Global Variables
+        let studentName = "";
+        let answers = {};
+
+        // DOM Elements
+        const loginPage = document.getElementById('loginPage');
+        const testPage = document.getElementById('testPage');
+        const resultsPage = document.getElementById('resultsPage');
+        const loginForm = document.getElementById('loginForm');
+        const testForm = document.getElementById('testForm');
+        const submitTestBtn = document.getElementById('submitTest');
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progressText');
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set up login form
+            loginForm.addEventListener('submit', handleLogin);
+            
+            // Set up test submission
+            submitTestBtn.addEventListener('click', submitTest);
+            
+            // Set up action buttons
+            document.getElementById('printReport').addEventListener('click', function() {
+                window.print();
+            });
+            
+            document.getElementById('retakeTest').addEventListener('click', function() {
+                resetTest();
+            });
+        });
+
+        // Handle Login
+        function handleLogin(e) {
+            e.preventDefault();
+            
+            const password = document.getElementById('password').value;
+            const name = document.getElementById('studentName').value;
+            
+            // Simple password validation (in a real app, this would be server-side)
+            if (password === "career2023") { // Default password
+                studentName = name;
+                document.getElementById('studentNameDisplay').textContent = `Report for: ${name}`;
+                loadTest();
+                showPage('testPage');
+            } else {
+                // Show error message
+                const errorMsg = document.createElement('div');
+                errorMsg.className = 'error-message';
+                errorMsg.textContent = 'Incorrect password. Please try again.';
+                errorMsg.style.color = 'var(--warning)';
+                errorMsg.style.marginTop = '10px';
+                errorMsg.style.textAlign = 'center';
+                
+                // Remove any existing error message
+                const existingError = loginForm.querySelector('.error-message');
+                if (existingError) {
+                    existingError.remove();
+                }
+                
+                loginForm.appendChild(errorMsg);
+                
+                // Remove error message after 3 seconds
+                setTimeout(() => {
+                    errorMsg.remove();
+                }, 3000);
+            }
+        }
+
+        // Load Test Questions
+        function loadTest() {
+            testForm.innerHTML = '';
+            
+            questions.forEach((question, index) => {
+                const questionContainer = document.createElement('div');
+                questionContainer.className = 'question-container';
+                
+                const questionNumber = document.createElement('span');
+                questionNumber.className = 'question-number';
+                questionNumber.textContent = question.id;
+                
+                const questionText = document.createElement('div');
+                questionText.className = 'question-text';
+                questionText.textContent = question.text;
+                
+                const likertScale = document.createElement('div');
+                likertScale.className = 'likert-scale';
+                
+                const options = [
+                    { value: 1, label: "Strongly Disagree" },
+                    { value: 2, label: "Disagree" },
+                    { value: 3, label: "Neutral" },
+                    { value: 4, label: "Agree" },
+                    { value: 5, label: "Strongly Agree" }
+                ];
+                
+                options.forEach(option => {
+                    const optionContainer = document.createElement('div');
+                    optionContainer.className = 'likert-option';
+                    
+                    const radioInput = document.createElement('input');
+                    radioInput.type = 'radio';
+                    radioInput.id = `q${question.id}_${option.value}`;
+                    radioInput.name = `q${question.id}`;
+                    radioInput.value = option.value;
+                    radioInput.required = true;
+                    radioInput.addEventListener('change', updateProgress);
+                    
+                    const label = document.createElement('label');
+                    label.htmlFor = `q${question.id}_${option.value}`;
+                    label.textContent = option.label;
+                    
+                    optionContainer.appendChild(radioInput);
+                    optionContainer.appendChild(label);
+                    likertScale.appendChild(optionContainer);
+                });
+                
+                questionContainer.appendChild(questionNumber);
+                questionContainer.appendChild(questionText);
+                questionContainer.appendChild(likertScale);
+                testForm.appendChild(questionContainer);
+            });
+        }
+
+        // Update Progress Bar
+        function updateProgress() {
+            const answeredQuestions = testForm.querySelectorAll('input[type="radio"]:checked').length;
+            const totalQuestions = questions.length;
+            const progress = Math.round((answeredQuestions / totalQuestions) * 100);
+            
+            progressBar.style.width = `${progress}%`;
+            progressText.textContent = `${progress}% Complete`;
+            
+            // Enable submit button if all questions are answered
+            submitTestBtn.disabled = answeredQuestions !== totalQuestions;
+        }
+
+        // Submit Test
+        function submitTest() {
+            // Collect all answers
+            answers = {};
+            
+            questions.forEach(question => {
+                const selectedOption = document.querySelector(`input[name="q${question.id}"]:checked`);
+                if (selectedOption) {
+                    answers[question.id] = parseInt(selectedOption.value);
+                }
+            });
+            
+            // Calculate results
+            calculateResults();
+            
+            // Show results page
+            showPage('resultsPage');
+        }
+
+        // Calculate Results
+        function calculateResults() {
+            // Calculate MBTI type
+            const mbtiScores = {
+                E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0
+            };
+            
+            // Calculate MBTI scores from first 15 questions
+            questions.slice(0, 15).forEach(question => {
+                if (answers[question.id]) {
+                    mbtiScores[question.category] += answers[question.id];
+                }
+            });
+            
+            // Determine MBTI type
+            let mbtiType = "";
+            mbtiType += mbtiScores.E > mbtiScores.I ? "E" : "I";
+            mbtiType += mbtiScores.S > mbtiScores.N ? "S" : "N";
+            mbtiType += mbtiScores.T > mbtiScores.F ? "T" : "F";
+            mbtiType += mbtiScores.J > mbtiScores.P ? "J" : "P";
+            
+            // Display MBTI result
+            document.getElementById('mbtiResult').textContent = mbtiType;
+            document.getElementById('mbtiDescription').innerHTML = `
+                <p>${mbtiDescriptions[mbtiType]}</p>
+                <p style="margin-top: 15px; font-style: italic;">This MBTI-based questionnaire is used for awareness and counseling purposes only and does not represent a professional psychological diagnosis.</p>
+            `;
+            
+            // Calculate career interests
+            const careerInterestsContainer = document.getElementById('careerInterests');
+            careerInterestsContainer.innerHTML = '';
+            
+            // Calculate scores for each career category
+            Object.entries(careerCategories).forEach(([key, category]) => {
+                let score = 0;
+                category.questions.forEach(qId => {
+                    if (answers[qId]) {
+                        score += answers[qId];
+                    }
+                });
+                
+                // Normalize score to percentage
+                const maxScore = category.questions.length * 5;
+                const percentage = Math.round((score / maxScore) * 100);
+                
+                // Create career card
+                const careerCard = document.createElement('div');
+                careerCard.className = 'career-card';
+                
+                careerCard.innerHTML = `
+                    <h4>${category.name}</h4>
+                    <div class="career-score">
+                        <span>${percentage}%</span>
+                        <div class="score-bar">
+                            <div class="score-fill" style="width: ${percentage}%"></div>
+                        </div>
+                    </div>
+                    <div class="career-examples">
+                        <strong>Potential Careers:</strong><br>
+                        ${category.examples.join(', ')}
+                    </div>
+                `;
+                
+                careerInterestsContainer.appendChild(careerCard);
+            });
+        }
+
+        // Show Page
+        function showPage(pageId) {
+            loginPage.style.display = 'none';
+            testPage.style.display = 'none';
+            resultsPage.style.display = 'none';
+            
+            document.getElementById(pageId).style.display = 'block';
+        }
+
+        // Reset Test
+        function resetTest() {
+            answers = {};
+            testForm.reset();
+            progressBar.style.width = '0%';
+            progressText.textContent = '0% Complete';
+            submitTestBtn.disabled = true;
+            showPage('loginPage');
+        }
+    </script>
+</body>
+</html>
